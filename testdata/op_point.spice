@@ -1,0 +1,9 @@
+* operating point only (one value per vector)
+V1 in 0 1.8
+R1 in mid 10k
+R2 mid 0 20k
+.control
+op
+write op_point.raw
+.endc
+.end

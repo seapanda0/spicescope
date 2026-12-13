@@ -1,0 +1,21 @@
+* Vth vs L with a foreach loop collected into the "const" plot (no sweep plot; scale is not the first vector)
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.param L=1
+XM1 d g 0 0 sky130_fd_pr__nfet_01v8 W=10 L={L}
+Vgs g 0 1.8
+Vds d 0 1.8
+.control
+compose l_vec values 0.15 0.2 0.3 0.4 0.5 1 1.5 2 3 4 5 10
+let vth_vec = vector(length(l_vec))*0
+let i = 0
+foreach var1 $&l_vec
+  alterparam L=$var1
+  reset
+  op
+  let const.vth_vec[const.i] = @m.xm1.msky130_fd_pr__nfet_01v8[vth]
+  let const.i = const.i + 1
+end
+setplot const
+write vth_vs_l.raw
+.endc
+.end

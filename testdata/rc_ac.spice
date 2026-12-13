@@ -1,0 +1,12 @@
+* RC ladder AC + tran
+V1 in 0 dc 0 ac 1 pulse(0 1 1n 100p 100p 5n 10n)
+R1 in a 1k
+C1 a 0 1p
+R2 a out 1k
+C2 out 0 0.5p
+.control
+ac dec 50 1e6 1e11
+tran 10p 40n
+write rc.raw ac1.all tran1.all
+.endc
+.end

@@ -1,0 +1,11 @@
+* sky130 nfet output characteristics: Id vs Vds, stepped Vgs
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+XM1 d g 0 0 sky130_fd_pr__nfet_01v8 W=5 L=0.5
+Vds d 0 0
+Vgs g 0 0
+.control
+save v(d) v(g) i(vds) @m.xm1.msky130_fd_pr__nfet_01v8[gm] @m.xm1.msky130_fd_pr__nfet_01v8[gds] @m.xm1.msky130_fd_pr__nfet_01v8[vdsat]
+dc Vds 0 1.8 0.01 Vgs 0.6 1.8 0.2
+write nmos_idvd.raw
+.endc
+.end

@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tests/test_core.mjs
+      - run: python -m unittest discover -s tests -v
+      - name: package builds and runs
+        run: |
+          pip install .
+          spicescope --version
+          spicescope -f --no-browser --port 8799 &
+          sleep 2
+          curl -sf http://127.0.0.1:8799/ | grep -q '<title>spicescope</title>'

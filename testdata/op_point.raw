@@ -1,0 +1,13 @@
+Title: * operating point only (one value per vector)
+Date: Sun Dec 13 12:05:51  2026
+Command: ngspice-47, Build Thu Oct 15 12:58:05 UTC 2026
+Plotname: Operating Point
+Flags: real
+No. Variables: 3
+No. Points: 1
+Variables:
+	0	v(in)	voltage
+	1	v(mid)	voltage
+	2	i(v1)	current
+Binary:
+млллллЭ?333333С?jUMu©

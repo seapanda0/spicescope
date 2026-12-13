@@ -1,0 +1,12 @@
+* sky130 inverter into 50 fF, corner @CORNER@ (corners.sh writes corner_@CORNER@.raw)
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice @CORNER@
+Vdd vdd 0 1.8
+Vin in 0 pulse(0 1.8 1n 200p 200p 4n 10n)
+XP out in vdd vdd sky130_fd_pr__pfet_01v8 W=2 L=0.15
+XN out in 0 0 sky130_fd_pr__nfet_01v8 W=1 L=0.15
+Cl out 0 50f
+.control
+tran 5p 20n
+write corner_@CORNER@.raw v(in) v(out) i(vdd)
+.endc
+.end

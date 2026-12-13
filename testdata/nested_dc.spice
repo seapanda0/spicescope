@@ -1,0 +1,20 @@
+* NMOS id-vds family (nested dc) + alter-loop family + ascii file
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+XM1 d g 0 0 sky130_fd_pr__nfet_01v8 W=2 L=0.15
+Vds d 0 0
+Vgs g 0 0
+.control
+save all @m.xm1.msky130_fd_pr__nfet_01v8[gm] @m.xm1.msky130_fd_pr__nfet_01v8[gds]
+dc Vds 0 1.8 0.01 Vgs 0.3 1.8 0.25
+write nested_dc.raw
+let vg = 0.4
+destroy all
+foreach vg 0.5 0.8 1.1 1.4
+  alter Vgs dc = $vg
+  dc Vds 0 1.8 0.02
+end
+write alter_family.raw dc1.all dc2.all dc3.all dc4.all
+set filetype=ascii
+write nested_dc_ascii.raw dc1.all
+.endc
+.end
