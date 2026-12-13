@@ -30,7 +30,7 @@ families, cursors that give you numbers, and a reload button for the simulate â†
 
 ## Install
 
-You need Python 3.9 or newer and a browser. There are no other dependencies.
+You need Python 3.10 or newer and a browser. There are no other dependencies.
 
 ```bash
 pipx install git+https://github.com/seapanda0/spicescope      # or: uv tool install git+https://github.com/seapanda0/spicescope

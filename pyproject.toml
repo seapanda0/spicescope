@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Waveform viewer for ngspice raw files: sweep families, Virtuoso-style markers, calculator, live reload"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["ngspice", "spice", "waveform", "viewer", "raw", "analog", "eda", "circuit simulation"]
 classifiers = [

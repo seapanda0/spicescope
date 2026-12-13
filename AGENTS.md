@@ -2,7 +2,7 @@
 
 spicescope: waveform viewer for ngspice raw files (see README.md).
 
-- Python: standard library only, Python ≥ 3.9. The web UI is plain ES modules in
+- Python: standard library only, Python ≥ 3.10. The web UI is plain ES modules in
   `src/spicescope/web/`, with no bundler and no npm dependencies. Keep it that way.
 - Run from the checkout: `./spicescope -f --no-browser --port 8799` (foreground, no window).
 - Tests: `node tests/test_core.mjs` and `python3 -m unittest discover -s tests`.
